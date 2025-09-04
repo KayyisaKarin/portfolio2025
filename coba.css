@@ -1,179 +1,141 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
-
-
-body {
-    margin: 0;
+/* body {
+    margin: 20px;
     padding: 0;
-    box-sizing: border-box;
-    font-family: "Poppins", sans-serif;
+    text-align: center;
+} */
+
+.containerz {
+
+    display: grid;
+    grid-template-columns: repeat(6,1fr);
+    grid-auto-rows: 45px 100px;
+    grid-gap: 10px;
+    grid-auto-flow: dense;
 }
 
-.container {
-    position: absolute;
-    width: 100vw;
-    height: 100vh;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.slider {
-    position: absolute;
-    inset: 5rem 12.5rem 5rem 5rem;
-    background: #cbcbcb;
-    border-radius: 1.5rem;
-}
-
-.slider .slides {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 10rem;
-    height: 13rem;
-    background: var(--img);
-    background-size: cover;
-    background-position: center;
-    transition: .5s;
-    border-radius: 1.5rem;
-    box-shadow: 0 1.75rem 3.4rem rgba(0, 0, 0, .25);
-    display: flex;
-    justify-content: flex-start;
-    align-items: flex-end;
-}
-
-.slider .slides:nth-child(1),
-.slider .slides:nth-child(2) {
-    position: absolute;
-    top: 0;
-    left: 0;
+.gallery-item {
     width: 100%;
     height: 100%;
-    transform: translateY(0);
-    box-shadow: 0 1.75rem 3.4rem rgba(0, 0, 0, 0);
-    background-size: cover;
-}
-
-.slider .slides:nth-child(3) {
-    left: calc(50% + 15rem);
-    background-size: cover;
-}
-
-.slider .slides:nth-child(4) {
-    left: calc(50% + 26rem);
-    background-size: cover;
-}
-
-.slider .slides:nth-child(5) {
-    left: calc(50% + 37rem);
-    background-size: cover;
-}
-
-.slider .slides:nth-child(6) {
-    left: calc(50% + 48rem);
-    background-size: cover;
-    opacity: 0;
-}
-
-.buttons {
-    position: absolute;
-    bottom: .75rem;
-    display: flex;
-    gap: .75rem;
-}
-
-.buttons span {
     position: relative;
-    width: 3.25rem;
-    height: 3.25rem;
-    background: #272626;
-    cursor: pointer;
-    justify-content: center;
-    align-items: center;
-    border-radius: 50%;
 }
 
-.buttons span::before {
-    content: '';
-    position: absolute;
-    align-items: center;
-    justify-content: center;
-    width: .75rem;
-    height: .75rem;
-    border-top: 4px solid #fff;
-    border-left: 4px solid #fff;
-    transform: rotate(315deg) translate(.5px, 28px);
-}
-
-.buttons span:nth-child(2)::before {
-    transform: rotate(135deg) translate(9px, -18px);
-    margin-left: .5rem;
-}
-
-.buttons span:active {
-    opacity: .5;
-}
-
-.content {
-    position: relative;
-    padding: 1.5rem;
-    max-width: 37.5rem;
-    transition: .25s;
-    transition-delay: 0s;
-    /* transform: translateY(2.25rem); */
-    z-index: 100;
+.gallery-item .image {
+    width: 100%;
+    height: 100%;
     overflow: hidden;
+}
+
+.gallery-item .image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+    cursor: pointer;
+    transition: .5s ease-in-out;
+}
+
+.gallery-item:hover .image img {
+    transform: scale(1.5);
+}
+
+.gallery-item .text {
     opacity: 0;
-}
-.content h2 
-{
-    font-size: 2.5rem;
-    color: #fff;
-    margin-bottom: 0;
-    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
     
-}
-
-.slider .slides:nth-child(1) .content,
-.slider .slides:nth-child(2) .content 
-{
-    opacity: 1;
-    transform: translateY(0rem);
-    transition-delay: .5s;
-}
-
-/* RESPONSIVE DESIGN */
-@media (max-width:617px){
-    .slider {
     position: absolute;
-    inset: 2rem 2.5rem 12.5rem 2.5rem;
+    top: 50%;
+    left: 50%;
+     transform:translate(-50%,-50%);
+    color:#fff;
+    font-size:1rem;
+    text-align: center;
+    pointer-events:none;
+    z-index:4;
+    transition: .3s ease-in-out;
+    -webkit-backdrop-filter: blur(5px) saturate(1.8);
+    backdrop-filter: blur(5px) saturate(1.8);
 }
 
-.slider .slides {
-    width: 6.25rem;
-    height: 6.25rem;
-    top: initial;
-    bottom: -10rem;
-    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .25);
 
-}
-
-.slider .slides:nth-child(1),
-.slider .slides:nth-child(2) {
-    top: initial;
-    bottom: 0;
+.gallery-item:hover .text{
+    opacity:1;
+    animation: move-down .3s linear;
+    padding:1em;
+    width:100%;
 }
 
-.slider .slides:nth-child(3) {
-    left: 0;
+.w-1{
+    grid-column: span 1;
 }
-.slider .slides:nth-child(4) {
-    left: 7.5rem;
+.w-2{
+    grid-column: span 2;
 }
-.slider .slides:nth-child(5) {
-    left: 15rem;
+.w-3{
+    grid-column: span 3;
 }
-.slider .slides:nth-child(6) {
-    left: 22.5;
+.w-4{
+    grid-column: span 4;
 }
+.w-5{
+    grid-column: span 5;
+}
+.w-6{
+    grid-column: span 6;
+}
+
+.h-1{
+    grid-row: span 1;
+}
+.h-2{
+    grid-row: span 2;
+}
+.h-3{
+    grid-row: span 3;
+}
+.h-4{
+    grid-row: span 4;
+}
+.h-5{
+    grid-row: span 5;
+}
+.h-6{
+    grid-row: span 6;
+}
+
+
+
+
+@media (max-width:500px){
+    .containerz{
+        grid-template-columns: repeat(1,1fr);
+    }
+    .w-1,.w-2,.w-3,.w-4,.w-5,.w-6{
+        grid-column:span 1;
+    }
+}
+
+@media (max-width:356px) {
+   
+.gallery-item {
+    width: 95%;
+    height: 95%;
+}
+
+    .gallery-item .image img {
+        width: 50%;
+        height: 50%;
+    }
+}
+
+
+@keyframes move-down{
+
+    0%{
+        top:10%;
+    }
+    50%{
+        top:35%;
+    }
+    100%{
+        top:50%;
+    }
 }

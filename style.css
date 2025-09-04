@@ -29,7 +29,7 @@
 }
 
 body {
-
+    size: 100%;
     background: var(--bg-color);
 
 }
@@ -261,32 +261,44 @@ span {
     background-color: var(--second-bg-color);
 }
 
-.about-content {
+/* .about-content {
     position: relative;
     display: inline-block;
-}
+} */
 
 .about-content img {
     width: 100%;
-    min-height: 30vh;
-    max-height: 190vh;
+    height: auto;
 }
 
 /* End ABout */
 
 /* Services */
 
+
+.head {
+    text-align: center;
+    color: var(--text-color);
+    display: block;
+    background-color: var(--second-bg-color);
+    padding-top: 2rem;
+    font-size: 2rem;
+    margin: 0;
+}
+
 .container {
     position: relative;
     padding: 0;
     margin: 0;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     gap: 2rem;
-    margin: 2rem;
-    padding: 2rem;
+    padding: 3rem;
     background-color: var(--second-bg-color);
 }
+
 
 .container .card {
     position: relative;
@@ -352,15 +364,15 @@ span {
 .container .card .content h3 {
     position: relative;
     margin-top: 1.25rem;
-    font-size: 1.25em;
+    font-size: 1em;
     color: white;
 }
 
 .container .card .content h3 span {
     position: absolute;
-    bottom: -.75rem;
+    bottom: -1rem;
     font-weight: 400;
-    font-size: .65em;
+    font-size: .50em;
     opacity: .75;
 }
 
@@ -380,7 +392,7 @@ span {
 
 /* End Services */
 
-
+/* Certificates */
 .containers {
     position: relative;
     width: 100vw;
@@ -389,15 +401,16 @@ span {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-bottom: 6rem;
+    margin-bottom: 5rem;
 }
 
 .containers h1 {
-    font-size: 4rem;
-    margin-bottom: 30rem;
+    font-size: 2rem;
+    margin-bottom: 28rem;
     z-index: 10;
     text-align: center;
 }
+
 .slider {
     position: absolute;
     inset: 5rem 12.5rem 5rem 5rem;
@@ -411,7 +424,7 @@ span {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    width: 10rem;
+    width: 8rem;
     height: 13rem;
     background: var(--img);
     background-size: cover;
@@ -507,29 +520,143 @@ span {
     overflow: hidden;
     opacity: 0;
 }
-.contents h2 
-{
+
+.contents h2 {
     font-size: 2.5rem;
     color: #fff;
     margin-bottom: 0;
-    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
-    
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 2);
+
+}
+
+.contents p {
+    background-color: var(--text-color);
+    font-weight: 500;
 }
 
 .slider .slides:nth-child(1) .contents,
-.slider .slides:nth-child(2) .contents 
-{
+.slider .slides:nth-child(2) .contents {
     opacity: 1;
     transform: translateY(0rem);
     transition-delay: .5s;
 }
+
 /* End Portfolio */
+
+/* Gallery */
+h1 {
+    text-align: center;
+}
+.containerz {
+
+    display: grid;
+    grid-template-columns: repeat(6,1fr);
+    grid-auto-rows: 45px 100px;
+    grid-gap: 10px;
+    grid-auto-flow: dense;
+    padding: 2rem 2rem 4rem 2rem;
+}
+
+.gallery-item {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.gallery-item .image {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.gallery-item .image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+    cursor: pointer;
+    transition: .5s ease-in-out;
+}
+
+.gallery-item:hover .image img {
+    transform: scale(1.5);
+}
+
+.gallery-item .text {
+    opacity: 0;
+    
+    position: absolute;
+    top: 50%;
+    left: 50%;
+     transform:translate(-50%,-50%);
+    color:#fff;
+    font-size:1rem;
+    text-align: center;
+    pointer-events:none;
+    z-index:4;
+    transition: .3s ease-in-out;
+    -webkit-backdrop-filter: blur(5px) saturate(1.8);
+    backdrop-filter: blur(5px) saturate(1.8);
+}
+
+.gallery-item .text span {
+    font-weight: 700;
+    color: #000;
+}
+
+
+.gallery-item:hover .text{
+    opacity:1;
+    animation: move-down .3s linear;
+    padding:1em;
+    width:100%;
+}
+
+.w-1{
+    grid-column: span 1;
+}
+.w-2{
+    grid-column: span 2;
+}
+.w-3{
+    grid-column: span 3;
+}
+.w-4{
+    grid-column: span 4;
+}
+.w-5{
+    grid-column: span 5;
+}
+.w-6{
+    grid-column: span 6;
+}
+
+.h-1{
+    grid-row: span 1;
+}
+.h-2{
+    grid-row: span 2;
+}
+.h-3{
+    grid-row: span 3;
+}
+.h-4{
+    grid-row: span 4;
+}
+.h-5{
+    grid-row: span 5;
+}
+.h-6{
+    grid-row: span 6;
+}
+/* End Gallery */
 
 /* Contact */
 
 .contact h2 {
     text-align: center;
-    margin-bottom: 4rem;
+    margin-bottom: -4rem;
+    font-size: 2rem;
 }
 
 .contact form {
@@ -537,6 +664,7 @@ span {
     margin: 1rem auto;
     text-align: center;
     margin-bottom: 3rem;
+    transform: scale(.7);
 }
 
 .contact form .input-box {
@@ -567,6 +695,7 @@ span {
 .contact form .btn {
     margin-top: 2rem;
     cursor: pointer;
+    transform: scale(1.4);
 }
 
 /* End contact */
@@ -576,192 +705,123 @@ span {
 .footer {
     display: flex;
     background: var(--second-bg-color);
-    padding: 2rem 9%;
+    padding: 2rem 15%;
+    padding-bottom: 6%;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
 }
 
 .footer-text p {
-    font-size: 1.6rem;
+    font-size: 1rem;
+    padding-bottom: 4rem;
+    color: var(--text-color);
 
-}
-
-.footer-icon a {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    background: var(--main-color);
-    padding: .8rem;
-    border-radius: .8rem;
-    transition: .5s ease;
-}
-
-.footer-icon a:hover {
-    box-shadow: 0 0 1rem var(--main-color);
-}
-
-.footer-icon a i {
-    font-size: 2.4rem;
-    color: var(--second-bg-color);
 }
 
 /* End Footer */
 
-/* breakpoint */
-/* 
+/* RESPONSIVE DESIGN yg bener */
+/* adany 1200, 991, 768, -617-, 450, 356*/
 @media (max-width:1200px) {
-    html {
-        font-size: 55%;
+    .about {
+        margin: 0;
     }
 }
+@media (max-width:617px) {
 
-@media (max-width:991px) {
-    .header {
-        padding: 2rem 3%;
-    }
-
-    section {
-        padding: 10rem 3% 2rem;
-    }
-
-    .portfolio {
-        padding-bottom: 7rem;
-    }
-
-    .services {
-        padding-bottom: 7rem;
-    }
-
-    .footer {
-        padding-bottom: 2rem 3%;
-    }
-}
-
-@media (max-width:768px) {
-    #menu-icon {
-        display: block;
-    }
-
-    .navbar {
+    /* certificates */
+    .slider {
         position: absolute;
-        top: 100%;
+        inset: 2rem 2.5rem 12.5rem 2.5rem;
+    }
+
+    .containers h1 {
+        padding-top: 2rem;
+    }
+
+    .slider .slides {
+        width: 6.25rem;
+        height: 6.25rem;
+        top: initial;
+        bottom: -10rem;
+        box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .25);
+
+    }
+
+    .slider .slides:nth-child(1),
+    .slider .slides:nth-child(2) {
+        top: initial;
+        bottom: 0;
+    }
+
+    .slider .slides:nth-child(3) {
         left: 0;
-        width: 100%;
-        background: var(--bg-color);
-        box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .2);
-        border-top: .1rem solid rgba(0, 0, 0, .2);
-        padding: 1rem 3%;
-        display: none;
     }
 
-    .navbar.active {
-        display: block;
+    .slider .slides:nth-child(4) {
+        left: 7.5rem;
     }
 
-    .navbar a {
-        display: block;
-        margin: 3rem 0;
+    .slider .slides:nth-child(5) {
+        left: 15rem;
+    }
+
+    .slider .slides:nth-child(6) {
+        left: 22.5;
+    }
+
+    .containers h2 {
         font-size: 2rem;
     }
 
-    .home {
-        flex-direction: column;
+    .containers p {
+        font-size: .65rem;
+    }
+
+    /* home */
+    .social-media a {
+        font-size: .9rem;
+        margin: 1rem .5rem 2.2rem 0;
+    }
+
+    .btn {
+        padding: .7rem 1.7rem;
 
     }
 
-    .home-content h3 {
-        font-size: 2.6rem;
+    .containerz{
+        grid-template-columns: repeat(1,1fr);
+    }
+    .w-1,.w-2,.w-3,.w-4,.w-5,.w-6{
+        grid-column:span 1;
+        gap: -5px;
     }
 
-    .home-content h1 {
-        font-size: 4rem;
-    }
 
-    .home-img img {
-        width: 70vw;
-        margin-top: 4rem;
-    }
-
-    .about {
-        flex-direction: column;
-    }
-
-    .about-img img {
-        width: 70vw;
-        margin-top: 4rem;
-    }
-
-    .about-content {
-        padding-bottom: 4rem;
-    }
-
-    .portfolio-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
 }
 
-@media (max-width:617px) {
-    .portfolio-container {
-        grid-template-columns: repeat(1, 1fr);
-    }
-}
+@media (max-width:768px) {
+    
+  .home {
+    flex-direction: column;
+  }
+  .home-content h3 {
+    font-size: 2.6rem;
+  }
+  .home-content h1 {
+    font-size: 4rem;
+  }
 
-@media (max-width:450px) {
-    html {
-        font-size: 50%;
-    }
-
-    .contact form .input-box input {
-        width: 100%;
-    }
+  .home-img img {
+    width: 70vw;
+    margin-top: 4rem;
+  }
 }
 
 @media (max-width:356px) {
-    .footer {
-        flex-direction: column-reverse;
+    .home-content {
+        font-size: 50%;
     }
-
-    .footer p {
-        margin-bottom: 5rem;
-
-    }
-} */
-
-/* breakpoint end */
-
-/* RESPONSIVE DESIGN yg bener */
-@media (max-width:617px){
-    .slider {
-    position: absolute;
-    inset: 2rem 2.5rem 12.5rem 2.5rem;
-}
-
-.slider .slides {
-    width: 6.25rem;
-    height: 6.25rem;
-    top: initial;
-    bottom: -10rem;
-    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .25);
-
-}
-
-.slider .slides:nth-child(1),
-.slider .slides:nth-child(2) {
-    top: initial;
-    bottom: 0;
-}
-
-.slider .slides:nth-child(3) {
-    left: 0;
-}
-.slider .slides:nth-child(4) {
-    left: 7.5rem;
-}
-.slider .slides:nth-child(5) {
-    left: 15rem;
-}
-.slider .slides:nth-child(6) {
-    left: 22.5;
-}
+   
 }

@@ -4,69 +4,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="coba.css">
+    <link rel="stylesheet" href="coba.css" media="all">
     <title>Document</title>
 </head>
 
 <body>
-    <div class="container">
-        <div class="slider">
-            <div class="slides" style="--img:url('images/image copy.png')">
-                <div class="content">
-                    <h2>Slide 1</h2>
-                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Aperiam, cumque!</p>
-                </div>
-            </div>
-            <div class="slides" style="--img:url('images/Macbook Air - 1.svg')">
-                <div class="content">
-                    <h2>Slide 2</h2>
-                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Aperiam, cumque!</p>
-                </div>
-            </div>
-            <div class="slides" style="--img:url('images/sun-fill.svg')">
-                <div class="content">
-                    <h2>Slide 3</h2>
-                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Aperiam, cumque!</p>
-                </div>
-            </div>
-            <div class="slides" style="--img:url('images/flower-fill.svg')">
-                <div class="content">
-                    <h2>Slide 4</h2>
-                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Aperiam, cumque!</p>
-                </div>
-            </div>
-            <div class="slides" style="--img:url('images/image copy.png')">
-                <div class="content">
-                    <h2>Slide 5</h2>
-                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Aperiam, cumque!</p>
-                </div>
-            </div>
-            <div class="slides" style="--img:url('images/slide 1.png')">
-                <div class="content">
-                    <h2>Slide 6</h2>
-                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Aperiam, cumque!</p>
-                </div>
-            </div>
-        </div>
-        <div class="buttons">
-            <span class="prev"></span>
-            <span class="next"></span>
-        </div>
-    </div>
-    <script>
-        let next = document.querySelector('.next');
-        let prev = document.querySelector('.prev');
-        let slider = document.querySelector('.slider');
+    <h1>My Gallery</h1>
+    <div class="containerz">
 
-        next.addEventListener('click', function(){
-            let slides = document.querySelectorAll('.slides')
-            slider.appendChild(slides[0]);
-        })
-        prev.addEventListener('click', function(){
-            let slides = document.querySelectorAll('.slides')
-            slider.prepend(slides[slides.length - 1]);
-        })
-    </script>
+        <div class="gallery-containerz w-3 h-2">
+            <div class="gallery-item">
+                <!-- 1 -->
+                <div class="image">
+                    <img src="images/gallery/chocolate.png" alt="1600x900">
+                </div>
+                <div class="text">My Favorite Food/Snack</div>
+            </div>
+        </div>
+
+        <div class="gallery-containerz w-3 h-3">
+            <div class="gallery-item">
+                <!-- 2 -->
+                <div class="image">
+                    <img src="images/gallery/snowleopard.png" alt="1600x900">
+                </div>
+                <div class="text">My Favorite Animal <span>Snow Leopard</span></div>
+            </div>
+        </div>
+        <div class="gallery-containerz h-2">
+            <div class="gallery-item">
+                <!-- 3 -->
+                <div class="image">
+                    <img src="images/gallery/chrys.png" alt="1600x900">
+                </div>
+                <div class="text">My Favorite Flower <span>Chrysanthemum</span></div>
+            </div>
+        </div>
+        <div class="gallery-containerz w-2">
+            <div class="gallery-item">
+                <!-- 4 -->
+                <div class="image">
+                    <img src="images/gallery/image.png" alt="1600x900">
+                </div>
+                <div class="text">My Favorite Colour <span>Yellow</span></div>
+            </div>
+        </div>
+        <div class="gallery-containerz w-4 h-1">
+            <div class="gallery-item">
+                <!-- 5 -->
+                <div class="image">
+                    <img src="images/gallery/spring.png" alt="1600x900">
+                </div>
+                <div class="text">My Favorite Season <span>Spring</span></div>
+            </div>
+        </div>
+        <div class="gallery-containerz">
+            <div class="gallery-item">
+                <!-- 6 -->
+                <div class="image">
+                    <img src="images/gallery/alec.png" alt="1600x900">
+                </div>
+                <div class="text">My Favorite Artist <span>Alec Benjamin</span></div>
+            </div>
+        </div>
+        
+    </div>
 </body>
 
 </html>
